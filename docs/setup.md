@@ -57,6 +57,7 @@ Set these environment variables:
 | `SLACK_BOT_TOKEN` | OAuth and Permissions -> Bot User OAuth Token |
 | `SLACK_SIGNING_SECRET` | Basic Information -> Signing Secret |
 | `SLACK_OPS_CHANNEL_ID` | Optional channel for operational alerts |
+| `SLACK_ESTIMATE_COMMAND` | Optional slash command name, defaults to `/estimate`; set it only if the workspace already uses `/estimate`, and create the Slack command under the same name |
 
 `SLACK_APP_TOKEN` is only needed if you add Socket Mode support. The Vercel path uses Slack HTTP Events API and does not require it.
 
