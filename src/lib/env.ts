@@ -21,6 +21,7 @@ export const env = {
   PINECONE_INDEX: process.env.PINECONE_INDEX ?? "estimations",
   VOYAGE_API_KEY: require("VOYAGE_API_KEY"),
   SLACK_OPS_CHANNEL_ID: process.env.SLACK_OPS_CHANNEL_ID,
+  SLACK_ESTIMATE_COMMAND: process.env.SLACK_ESTIMATE_COMMAND,
   PORT: parseInt(process.env.PORT ?? "3000"),
   NODE_ENV: process.env.NODE_ENV ?? "development",
 };

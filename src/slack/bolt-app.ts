@@ -40,6 +40,19 @@ export async function validateSlackToken(): Promise<{
   }
 }
 
+export const DEFAULT_ESTIMATE_COMMAND = "/estimate";
+
+/**
+ * Resolve the slash command the app listens on. Defaults to the documented
+ * `/estimate`; `SLACK_ESTIMATE_COMMAND` overrides it for workspaces where that
+ * name is already taken (e.g. a second deployment in the same workspace).
+ */
+export function resolveEstimateCommand(configured: string | undefined): string {
+  const name = configured?.trim();
+  if (!name) return DEFAULT_ESTIMATE_COMMAND;
+  return name.startsWith("/") ? name : `/${name}`;
+}
+
 const SEEN_EVENT_RETENTION_MS = 5 * 60_000;
 const seenEventIds = new Map<string, number>();
 
@@ -55,6 +68,8 @@ function isDuplicateEvent(eventId: string | undefined): boolean {
 }
 
 export function createSlackApp() {
+  const estimateCommand = resolveEstimateCommand(env.SLACK_ESTIMATE_COMMAND);
+
   const receiver = new ExpressReceiver({
     signingSecret: env.SLACK_SIGNING_SECRET,
     endpoints: "/events",
@@ -356,14 +371,14 @@ export function createSlackApp() {
   });
 
   // ─── Slash command: /estimate ────────────────────────────────────────────────
-  app.command("/estimate-2", async ({ command, ack, respond }) => {
+  app.command(estimateCommand, async ({ command, ack, respond }) => {
     await ack();
 
     const rfpText = command.text.trim();
 
     if (!rfpText || rfpText.length < 20) {
       await respond({
-        text: "⚠️ Please provide RFP details. Usage: `/estimate <project description>`",
+        text: `⚠️ Please provide RFP details. Usage: \`${estimateCommand} <project description>\``,
         response_type: "ephemeral",
       });
       return;
